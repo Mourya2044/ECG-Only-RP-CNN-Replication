@@ -1,0 +1,40 @@
+{
+  "model": "shufflenet",
+  "horizon_sec": 30,
+  "protocol": "tt",
+  "epochs": 1,
+  "batch_size": 32,
+  "lr": 0.0001,
+  "n_splits": 1,
+  "total_samples": 1038,
+  "elapsed_sec": 23.76,
+  "mean": {
+    "accuracy": 0.5096153846153846,
+    "sensitivity": 0.3942307692307692,
+    "specificity": 0.625,
+    "precision": 0.5125,
+    "paper_auc": 0.5096153846153846,
+    "roc_auc": 0.5777551775147929
+  },
+  "std": {
+    "accuracy": 0.0,
+    "sensitivity": 0.0,
+    "specificity": 0.0,
+    "precision": 0.0,
+    "paper_auc": 0.0,
+    "roc_auc": 0.0
+  },
+  "confusion_matrix": {
+    "tn": 65,
+    "fp": 39,
+    "fn": 63,
+    "tp": 41
+  },
+  "paper_benchmark": {
+    "accuracy": 0.7771,
+    "sensitivity": 0.7759,
+    "specificity": 0.7736,
+    "precision": 0.7725,
+    "paper_auc": 0.7724
+  }
+}

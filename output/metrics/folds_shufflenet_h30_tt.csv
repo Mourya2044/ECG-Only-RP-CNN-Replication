@@ -1,0 +1,2 @@
+accuracy,sensitivity,specificity,precision,paper_auc,roc_auc,tn,fp,fn,tp,split,best_epoch,best_val_acc,n_train,n_val,n_test
+0.5096153846153846,0.3942307692307692,0.625,0.5125,0.5096153846153846,0.5777551775147929,65,39,63,41,tt,1,0.5903614457831325,747,83,208

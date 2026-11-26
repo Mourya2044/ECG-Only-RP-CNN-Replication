@@ -1,0 +1,20 @@
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Large raw dataset (~600 MB, keep in Google Drive) & reference PDF
+input/slpdb/
+*.pdf
+
+# Large generated images & model checkpoints (generated in Colab / synced via Drive)
+output/rp_images/
+output/models/*.pth
+
+# Keep lightweight outputs trackable
+!output/metrics/
+!output/figures/
+!output/metadata/
