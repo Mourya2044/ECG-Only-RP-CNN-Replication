@@ -23,6 +23,7 @@ from .config import (
 from .preprocessing import (
     _load_ecg_and_resp,
     _overlaps_any_epoch,
+    ensure_slpdb_downloaded,
     localize_apnea_offset,
     parse_st_annotations,
     preprocess_ecg,
@@ -33,6 +34,7 @@ from .recurrence_plot import compute_recurrence_matrix
 def plot_sample_ecg_and_rp(horizon: int = 30, record_name: Optional[str] = None) -> Path:
     """Plot a paired before-OSA and during-OSA 8s ECG segment with their Recurrence Plots."""
     ensure_output_dirs()
+    ensure_slpdb_downloaded()
     candidates = [record_name] if record_name else ["slp04", "slp02a", "slp16"] + RECORDS
 
     chosen = None

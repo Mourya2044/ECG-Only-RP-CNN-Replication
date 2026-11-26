@@ -5,16 +5,17 @@ __pycache__/
 .ipynb_checkpoints/
 .vscode/
 .idea/
+*.zip
 
-# Large raw dataset (~600 MB, keep in Google Drive) & reference PDF
+# Large raw dataset (~600 MB, downloaded automatically from PhysioNet) & reference PDF
 input/slpdb/
 *.pdf
 
-# Large generated images & model checkpoints (generated in Colab / synced via Drive)
+# Generated RP images, metadata CSVs, and model checkpoints (recreated on demand)
 output/rp_images/
+output/metadata/*.csv
 output/models/*.pth
 
-# Keep lightweight outputs trackable
+# Keep lightweight evaluation metrics and figures trackable
 !output/metrics/
 !output/figures/
-!output/metadata/

@@ -5,7 +5,7 @@ import argparse
 from typing import List
 
 from src.config import BATCH_SIZE, DEFAULT_EPOCHS, HORIZONS, LR
-from src.preprocessing import prepare_horizon_dataset
+from src.preprocessing import ensure_slpdb_downloaded, prepare_horizon_dataset
 from src.trainer import run_experiment
 from src.visualize import plot_results_summary, plot_sample_ecg_and_rp
 
@@ -40,6 +40,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="ECG-only RP-CNN replication of Taghizadegan et al. (2021) on MIT-BIH slpdb."
     )
+    parser.add_argument("--download", action="store_true", help="Download MIT-BIH slpdb from PhysioNet if missing.")
     parser.add_argument("--prepare", action="store_true", help="Preprocess ECG and generate RP images.")
     parser.add_argument("--train", action="store_true", help="Train and evaluate CNN models.")
     parser.add_argument("--visualize", action="store_true", help="Generate sample and result figures.")
@@ -67,11 +68,14 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=LR, help="Adam learning rate.")
 
     args = parser.parse_args()
-    if not (args.prepare or args.train or args.visualize):
+    if not (args.download or args.prepare or args.train or args.visualize):
         parser.print_help()
         return
 
     horizons = HORIZONS if args.all_horizons else [args.horizon]
+
+    if args.download:
+        ensure_slpdb_downloaded()
 
     if args.prepare:
         for h in horizons:

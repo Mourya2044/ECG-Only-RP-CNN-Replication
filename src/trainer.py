@@ -38,6 +38,7 @@ from .config import (
     ensure_output_dirs,
 )
 from .models import build_model
+from .preprocessing import is_horizon_prepared, prepare_horizon_dataset
 
 
 class RPImageDataset(Dataset):
@@ -151,9 +152,10 @@ def run_experiment(
 ) -> Dict[str, object]:
     """Train and evaluate a CNN on ECG RPs for one (horizon, model, protocol) configuration."""
     ensure_output_dirs()
+    if not is_horizon_prepared(horizon):
+        print(f"[Train] Dataset for horizon={horizon}s not ready; preparing automatically...", flush=True)
+        prepare_horizon_dataset(horizon)
     meta_path = METADATA_DIR / f"metadata_h{horizon}.csv"
-    if not meta_path.exists():
-        raise FileNotFoundError(f"{meta_path} not found. Run --prepare --horizon {horizon} first.")
 
     df = pd.read_csv(meta_path)
     splits = _build_splits(df, protocol=protocol, folds=folds, seed=seed)

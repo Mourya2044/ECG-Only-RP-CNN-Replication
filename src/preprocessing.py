@@ -201,9 +201,37 @@ def extract_paired_windows(
     return rows
 
 
+def ensure_slpdb_downloaded(records: List[str] = RECORDS) -> None:
+    """Download any missing MIT-BIH slpdb records from PhysioNet into input/slpdb/."""
+    INPUT_DIR.mkdir(parents=True, exist_ok=True)
+    missing = [
+        rec
+        for rec in records
+        if not all((INPUT_DIR / f"{rec}{ext}").exists() for ext in (".hea", ".dat", ".st"))
+    ]
+    if not missing:
+        print(f"[Download] All {len(records)} slpdb records are present in {INPUT_DIR.relative_to(ROOT_DIR)}.")
+        return
+    print(f"[Download] Downloading {len(missing)} slpdb record(s) from PhysioNet to {INPUT_DIR} ...")
+    wfdb.dl_database("slpdb", dl_dir=str(INPUT_DIR), records=missing)
+    print("[Download] MIT-BIH slpdb download complete.")
+
+
+def is_horizon_prepared(horizon: int) -> bool:
+    """Return True if metadata CSV and every referenced RP image exist for this horizon."""
+    meta_path = METADATA_DIR / f"metadata_h{horizon}.csv"
+    if not meta_path.exists():
+        return False
+    df = pd.read_csv(meta_path)
+    if df.empty or "image" not in df.columns:
+        return False
+    return all((ROOT_DIR / rel_path).exists() for rel_path in df["image"])
+
+
 def prepare_horizon_dataset(horizon: int, windows_per_epoch: int = 1) -> Path:
-    """Prepare all ECG RP images and metadata CSV for a prediction horizon."""
+    """Download raw slpdb if needed, then prepare ECG RP images and metadata CSV."""
     ensure_output_dirs()
+    ensure_slpdb_downloaded()
     print(f"\n[Prepare] Horizon = {horizon}s before OSA | windows_per_epoch = {windows_per_epoch}")
     all_rows: List[Dict[str, object]] = []
     for rec in RECORDS:

@@ -59,18 +59,20 @@ sandip/
 
 ## Usage
 
-### 1. Prepare ECG Recurrence Plot Dataset
+Everything is self-contained: only the code needs to be shared. Missing MIT-BIH `slpdb` files are downloaded automatically from PhysioNet into `input/slpdb/`, and missing RP images are generated automatically before training.
+
+### 1. Download & Prepare ECG Recurrence Plot Dataset (Optional — `--train` does this automatically)
 ```bash
-# Primary 30s prediction horizon
-python run_ecg_rp_cnn.py --prepare --horizon 30
+# Download MIT-BIH slpdb (if missing) and prepare 30s horizon RP images
+python run_ecg_rp_cnn.py --download --prepare --horizon 30
 
 # Or all four horizons (30s, 60s, 90s, 120s)
-python run_ecg_rp_cnn.py --prepare --all-horizons
+python run_ecg_rp_cnn.py --download --prepare --all-horizons
 ```
 
 ### 2. Train and Evaluate Models
 ```bash
-# Train both ShuffleNet and ResNet-18 on 80:20 Train-Test split (30s horizon)
+# Auto-downloads slpdb & prepares RP images if missing, then trains on 80:20 Train-Test split
 python run_ecg_rp_cnn.py --train --horizon 30 --models shufflenet resnet18 --protocol tt --epochs 20
 
 # Run 10-fold CV or Leave-One-Subject-Out CV
